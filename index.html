@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Everyone Has 24 Hours</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  </head>
+  <body>
+    <header class="navbar">
+      <a class="brand" href="#">24 HOURS.</a>
+
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#comparison">Compare</a>
+        <a href="#animation">Explore</a>
+        <a href="#methodology">About</a>
+      </nav>
+    </header>
+    <main>
+      <!-- Project introduction -->
+      <section class="hero">
+        <p class="eyebrow">2025 American Time Use Survey</p>
+
+        <h1>
+          Everyone has 24 hours.<br />
+          <span class="hero-highlight"> How do we spend them? </span>
+        </h1>
+
+        <p class="hero-description">
+          Although everyone has the same amount of time in a day, the way we
+          spend that time varies depending on our lifestyles, responsibilities,
+          and circumstances.
+        </p>
+
+        <a href="#overview" class="primary-button"> Explore the data </a>
+      </section>
+
+      <section id="overview" class="story-section">
+        <p class="eyebrow">01 / Daily time allocation</p>
+
+        <h2>Where does our time go?</h2>
+
+        <p class="section-description">
+          Explore how Americans allocate their time across different everyday
+          activities and discover how time allocation differs between population
+          groups.
+        </p>
+
+        <div class="chart-card">
+          <!-- Demographic selection -->
+          <div class="chart-controls">
+            <label for="overview-filter"> Population group: </label>
+
+            <select id="overview-filter">
+              <option value="">Loading groups...</option>
+            </select>
+          </div>
+
+          <!-- D3 chart container -->
+          <div id="overview-chart"></div>
+
+          <!-- Details on demand -->
+          <p id="overview-details" aria-live="polite">
+            Hover over or focus on a bar to explore its details.
+          </p>
+
+          <!-- Data source -->
+          <p id="overview-source" class="source-note">
+            Source: U.S. Bureau of Labor Statistics, 2025 American Time Use
+            Survey,
+            <a href="https://www.bls.gov/news.release/atus.t01.htm">
+              Table 1
+            </a>
+            and
+            <a href="https://www.bls.gov/news.release/atus.t02.htm"> Table 2 </a
+            >. Values represent average hours per day for the civilian
+            population aged 15 and older. Selected activities only. Major
+            activity categories include related travel time. Weekend estimates
+            include holidays.
+          </p>
+        </div>
+      </section>
+
+      <!-- David's visualization -->
+      <section id="comparison" class="story-section">
+        <p class="eyebrow">02 / Demographic comparisons</p>
+
+        <h2>How different are our lives?</h2>
+
+        <p class="section-description">
+          Compare how different population groups allocate the same 24 hours
+          based on their demographic characteristics and responsibilities.
+        </p>
+
+        <div class="chart-card">
+          <!-- David's interactive controls -->
+          <div id="comparison-controls" class="chart-controls"></div>
+
+          <!-- David's D3 chart -->
+          <div id="comparison-chart"></div>
+
+          <!-- Temporary development placeholder -->
+          <p id="comparison-placeholder" class="placeholder">
+            Demographic comparison visualization coming soon.
+          </p>
+        </div>
+      </section>
+
+      <!-- Daniel's visualization -->
+      <section id="animation" class="story-section">
+        <p class="eyebrow">03 / Time of day</p>
+
+        <h2>A day in motion</h2>
+
+        <p class="section-description">
+          Explore how people's activities change throughout the day, from early
+          morning routines to work, leisure, and nighttime activities.
+        </p>
+
+        <div class="chart-card">
+          <!-- Daniel's interactive controls -->
+          <div id="animation-controls" class="chart-controls"></div>
+
+          <!-- Daniel's animated visualization -->
+          <div id="animation-chart"></div>
+
+          <!-- Temporary development placeholder -->
+          <p id="animation-placeholder" class="placeholder">
+            Interactive time-of-day visualization coming soon.
+          </p>
+        </div>
+      </section>
+
+      <!-- Dataset and methodology -->
+      <section id="methodology" class="story-section">
+        <p class="eyebrow">Understanding the data</p>
+
+        <h2>About the data</h2>
+
+        <p>
+          This project uses the 2025 American Time Use Survey (ATUS), published
+          by the United States Bureau of Labor Statistics.
+        </p>
+
+        <p>
+          The survey collects information about how individuals spend their time
+          throughout a 24-hour diary day, including activity durations, activity
+          timing, and respondent characteristics.
+        </p>
+
+        <!-- David's final dataset methodology -->
+        <div id="dataset-methodology"></div>
+
+        <h3>Data sources and references</h3>
+
+        <ul>
+          <li>
+            <a href="https://www.bls.gov/tus/"> American Time Use Survey </a>
+          </li>
+
+          <li>
+            <a href="https://www.bls.gov/tus/data/datafiles-2025.htm">
+              2025 ATUS Microdata Files
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.bls.gov/tus/tables.htm">
+              Published ATUS Summary Statistics
+            </a>
+          </li>
+
+          <li>
+            <a href="https://d3js.org/"> D3.js Visualization Library </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <h3>Everyone Has 24 Hours</h3>
+
+      <p>CMSC471 - Introduction to Data Visualization</p>
+
+      <p>University of Maryland | Fall 2026</p>
+
+      <p>Developed by Richard, David, and Daniel</p>
+
+      <div class="footer-links">
+        <a href="https://www.bls.gov/tus/"> Data Source </a>
+
+        <a href="#methodology"> Methodology </a>
+
+        <!-- Add the GitHub repository link here -->
+      </div>
+    </footer>
+
+    <script type="module" src="js/overview.js"></script>
+  </body>
+</html>
