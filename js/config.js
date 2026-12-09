@@ -69,7 +69,7 @@ export const DEMOGRAPHICS = {
 };
 
 export const DATA_PATHS = {
-  overview: "data/processed/overview_initial.csv",
+  overview: "data/processed/daily_summary.csv",
   dailySummary: "data/processed/daily_summary.csv",
   timeDistribution: "data/processed/time_distribution.csv"
 };
