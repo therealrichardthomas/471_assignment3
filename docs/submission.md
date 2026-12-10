@@ -29,11 +29,14 @@ https://www.bls.gov/tus/data/datafiles-2025.htm
 
 ### Data Transformations
 
-[David: Describe the raw data files used, data cleaning, merging, activity classification, demographic grouping, survey weighting, and aggregation procedures.]
+The specific files used were atussum_2025.dat and atusact_2025.dat. Missing and blank fields were removed from datasets per the encodings provided in the data dictionary (atus-data-dictionary-2025.pdf). Activity codes were classified into the categories specified by js/config.js per the specifications in the ATUS codebook (atus-2025-coding-lexicon.pdf). In processing of both final datasets, data were grouped by the demographic groupings specified by js/config.js when computing statistics. For consistency with published Bureau of Labor Statistics tables, holidays were also encoded as weekends. 
+daily_summary.csv was generated purely from atussum_2025.dat. Data was first melted from wide format to long. Values for minutes spent on an activity were weighted with TUFINLWGT per the user guide (atus-user-guide.pdf) and then transformed accordingly into hour and percentage values for each demographic grouping.
+time_distribution.csv was generated from both atussum_2025.dat and atusact_2025.dat. Demographic variables were merged from atussum into atusact in order to perform the necessary demographic grouping. Merging was done on TUCASEID per the user guide. TUSTARTTIM and TUSTOPTIME variables in atusact where transformed into minutes elapsed since 4:00AM in accordance with the convention in the ATUS diary day. Observations were weighted with TUFINLWGT per the user guide before being transformed into percentages for each demographic grouping.
 
 ### Dataset Size
 
-[David: Provide the number of raw observations, unique respondents, and records in each final processed dataset.]
+Data comprises 6,146 unique respondents. Raw data for atusact_2025.dat contains 114,151 observations for activities.
+daily_summary.csv comprises 144 records. time_distrubtion.csv comprises 13,729 records.
 
 ### Dataset Schema
 
@@ -62,15 +65,30 @@ The final visualization-ready datasets follow a shared data contract.
 | percentage | Survey-weighted percentage engaged in the activity |
 | sample_size | Unweighted number of respondents |
 
-[David: Verify that these schemas match the final processed files and include any additional relevant information.]
-
 ### Sample Data Items
 
-[David: Insert representative records from the final processed datasets.]
+daily_summary.csv:
+dimension       day_type
+group            weekday
+activity        exercise
+avg_minutes    22.344483
+avg_hours       0.372408
+percentage        1.5517
+sample_size         6110
+
+time_distribution.csv:
+dimension                age
+group                  45-64
+minute                  1095
+activity       personal_care
+percentage          0.091968
+sample_size               97
 
 ### Dataset Limitations
 
-[David: Describe survey limitations, missing observations, demographic sample sizes, activity classification limitations, and any relevant methodological considerations.]
+All responses to the survey are self-reported and thus may not perfectly represent reality, such as in cases of overreporting, underreporting, or faulty memory. The ATUS survey sample is drawn from the CPS (Current Population Survey), so certain subpopulations may be underrepresented in ATUS data if they are underrepresented in CPS. For a full description of the methodology, consult section 4 of the ATUS user guide.
+Travel time was handled on a case-by-case basis according to the perceived purpose of the travel. Some travel time is counted as time dedicated to the task for which that travel is being performed. For more information, consult section 5.4 of the ATUS user guide.
+Some demographic groups are deliberately oversampled to ensure an adequate sample size, then weighted accordingly. For more information, consult section 7 of the ATUS user guide.
 
 ## Live Demo
 
