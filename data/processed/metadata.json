@@ -1,0 +1,157 @@
+{
+  "datasets": [
+    {
+      "name": "daily_summary.csv",
+      "description": "Contains survey-weighted minutes, hours, and percent of diary day spent on each activity category overall and by demographic group.",
+      "sources": [
+        {
+          "name": "American Time Use Survey — 2025 Microdata Files",
+          "url": "https://www.bls.gov/tus/data/datafiles-2025.htm",
+          "publisher": "U.S. Bureau of Labor Statistics",
+          "last_modified": "2026-06-25",
+          "files_used": ["atussum_2025.dat"]
+        }
+      ],
+      "composition": {
+          "raw_sample_size": 6146,
+          "final_sample_size": 6146,
+          "number_of_records": 144
+      },
+      "transformations": [
+        {
+          "step": 1,
+          "operation": "Drop unused columns",
+          "input_fields": ["TRYHHCHILD", "PEEDUCA", "PTDTRACE", "PEHSPNON", "GTMETSTA", "TEMJOT", "TRDPFTPT", "TESCHENR", "TESCHLVL", "TRSPPRES", "TESPEMPNOT", "TRERNWA", "TRCHILDNUM", "TRSPFTPT", "TEHRUSLT", "TRTEC", "TRTHH"],
+          "output_fields": [],
+          "details": "Removed unused fields."
+        },
+        {
+          "step": 2,
+          "operation": "Filter out missing responses",
+          "input_fields": ["TUCASEID", "TEAGE", "TESEX", "TUFINLWGT", "TELFS", "TUDIARYDAY", "TRHOLIDAY"],
+          "output_fields": ["TUCASEID", "TEAGE", "TESEX", "TUFINLWGT", "TELFS", "TUDIARYDAY", "TRHOLIDAY"],
+          "details": "Removed entries with responses encoded as missing. Manually verified: no responses in the data had missing values for any of the fields of concern for this analysis."
+        },
+        {
+          "step": 3,
+          "operation": "Melt activity columns into rows",
+          "input_fields": ["TUCASEID", "TEAGE", "TESEX", "TUFINLWGT", "TELFS", "TUDIARYDAY", "TRHOLIDAY", "remaining activity-code columns"],
+          "output_fields": ["TUCASEID", "TEAGE", "TESEX", "TUFINLWGT", "TELFS", "TUDIARYDAY", "TRHOLIDAY", "activity", "avg_minutes"],
+          "details": "Melted columns corresponding to activity codes into rows with activity and minutes fields."
+        },
+        {
+          "step": 4,
+          "operation": "Recode activity and demographic values",
+          "input_fields": ["activity", "TEAGE", "TESEX", "TUDIARYDAY", "TRHOLIDAY", "TELFS"],
+          "output_fields": ["activity", "age", "sex", "day_type", "employment"],
+          "details": "Renamed numeric entries for demographic identifiers (age, sex, day type, employment status) and activity codes to string group labels. Renamed columns according to the data contract."
+        },
+        {
+          "step": 5,
+          "operation": "Sum time spent on activities in the same category",
+          "input_fields": ["TUCASEID", "age", "sex", "TUFINLWGT", "employment", "day_type", "activity", "avg_minutes"],
+          "output_fields": ["TUCASEID", "age", "sex", "TUFINLWGT", "employment", "day_type", "activity", "avg_minutes"],
+          "details": "Sum together the minute values for all entries with different activity codes that got mapped to the same activity group in the js/config.js schema."
+        },
+        {
+          "step": 6,
+          "operation": "Compute statistics",
+          "input_fields": ["TUCASEID", "age", "sex", "TUFINLWGT", "employment", "day_type", "activity", "avg_minutes"],
+          "output_fields": ["dimension", "group", "activity", "avg_minutes", "sample_size"],
+          "details": "For each unique combination of dimension, group, and activity, compute the weighted minutes, hours, and unweighted sample size of that record."
+        },
+        {
+          "step": 8,
+          "operation": "Assemble and export summary",
+          "input_fields": ["dimension", "group", "activity", "avg_minutes", "avg_hours", "percentage", "sample_size"],
+          "output_fields": ["dimension", "group", "activity", "avg_minutes", "avg_hours", "percentage", "sample_size"],
+          "details": "Created daily_summary.csv from accumulated rows according to the data contract."
+        }
+      ],
+      "limitations": [
+        "Self-reported survey response data may be underreported, overreported, or inaccurate due to misremembered information.",
+        "The sample only represents the population represented by the Current Population Survey.",
+        "Time spent traveling is handled on a case-by-case basis. Consult section 5.4 of the ATUS user guide for more detail.",
+        "Holidays are counted as weekends for consistency with published BLS tables."
+      ]
+    },
+    {
+      "name": "time_distribution.csv",
+      "description": "Contains survey-weighted percentages and unweighted sample sizes for respondents performing each activity at 15-minute intervals, overall and by demographic group.",
+      "sources": [
+        {
+          "name": "American Time Use Survey — 2025 Microdata Files",
+          "url": "https://www.bls.gov/tus/data/datafiles-2025.htm",
+          "publisher": "U.S. Bureau of Labor Statistics",
+          "last_modified": "2026-06-25",
+          "files_used": ["atusact_2025.dat", "atussum_2025.dat"]
+        }
+      ],
+      "composition": {
+          "raw_sample_size": 114151,
+          "final_sample_size": 114151,
+          "number_of_records": 13729
+      },
+      "transformations": [
+        {
+          "step": 1,
+          "operation": "Merge activity and summary data",
+          "input_fields": ["TUCASEID", "TRCODE", "TUSTARTTIM", "TUSTOPTIME", "TEAGE", "TESEX", "TUFINLWGT", "TELFS", "TUDIARYDAY", "TRHOLIDAY"],
+          "output_fields": ["TUCASEID", "TRCODE", "TUSTARTTIM", "TUSTOPTIME", "TEAGE", "TESEX", "TUFINLWGT", "TELFS", "TUDIARYDAY", "TRHOLIDAY"],
+          "details": "Merged demographic variables from the summary data onto the activity data using TUCASEID."
+        },
+        {
+          "step": 2,
+          "operation": "Filter out missing responses",
+          "input_fields": ["TUCASEID", "TEAGE", "TESEX", "TUFINLWGT", "TELFS", "TUDIARYDAY", "TRHOLIDAY"],
+          "output_fields": ["TUCASEID", "TRCODE", "TUSTARTTIM", "TUSTOPTIME", "TEAGE", "TESEX", "TUFINLWGT", "TELFS", "TUDIARYDAY", "TRHOLIDAY"],
+          "details": "Removed entries with responses encoded as missing. Manually verified: no responses in the data had missing values for any of the fields of concern for this analysis."
+        },
+        {
+          "step": 3,
+          "operation": "Recode activity and demographic values",
+          "input_fields": ["TRCODE", "TEAGE", "TESEX", "TUDIARYDAY", "TRHOLIDAY", "TELFS"],
+          "output_fields": ["activity", "age", "sex", "day_type", "employment"],
+          "details": "Renamed numeric entries for demographic identifiers (age, sex, day type, employment status) and activity codes to string group labels. Renamed columns according to the data contract."
+        },
+        {
+          "step": 4,
+          "operation": "Convert activity times to minutes",
+          "input_fields": ["TUSTARTTIM", "TUSTOPTIME"],
+          "output_fields": ["TUSTARTTIM", "TUSTOPTIME"],
+          "details": "Converted activity start and stop times from strings to minutes elapsed since 4:00 AM (start of ATUS diary day)."
+        },
+        {
+          "step": 5,
+          "operation": "Rename and drop fields",
+          "input_fields": ["TRCODE", "TEAGE", "TESEX", "TUDIARYDAY", "TRHOLIDAY", "TELFS"],
+          "output_fields": ["activity", "age", "sex", "day_type", "employment"],
+          "details": "Renamed TRCODE, TEAGE, TESEX, and TELFS to activity, age, sex, and employment. Dropped TUDIARYDAY and TRHOLIDAY after creating day_type."
+        },
+        {
+          "step": 6,
+          "operation": "Compute activity percentages and sample sizes",
+          "input_fields": ["TUCASEID", "TUFINLWGT", "TUSTARTTIM", "TUSTOPTIME", "activity", "age", "sex", "employment", "day_type"],
+          "output_fields": ["dimension", "group", "minute", "activity", "percentage", "sample_size"],
+          "details": "For each unique combination of dimension, group, activity, and 15-minute marker from 0 through 1425, selected matching activity records whose start and stop times included the marker. Computed percentage as the activity-group survey weights divided by the weights for all selected activity records in the population group. Set sample_size to the number of selected activity records for that activity and group."
+        },
+        {
+          "step": 7,
+          "operation": "Assemble and export summary",
+          "input_fields": ["dimension", "group", "minute", "activity", "percentage", "sample_size"],
+          "output_fields": ["dimension", "group", "minute", "activity", "percentage", "sample_size"],
+          "details": "Created time_distribution.csv from accumulated rows according to the data contract."
+        }
+      ],
+      "limitations": [
+        "sample_size counts activity records, not necessarily unique respondents.",
+        "Activity records are selected when the minute marker is greater than or equal to the start time and less than or equal to the stop time.",
+        "The percentage calculation uses the survey weights of selected activity records; respondents with multiple selected records may contribute more than once.",
+        "Self-reported survey response data may be underreported, overreported, or inaccurate due to misremembered information.",
+        "The sample only represents the population represented by the Current Population Survey.",
+        "Time spent traveling is handled on a case-by-case basis. Consult section 5.4 of the ATUS user guide for more detail.",
+        "Holidays are counted as weekends for consistency with published BLS tables."
+      ]
+    }
+  ]
+}
