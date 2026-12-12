@@ -37,7 +37,7 @@ An interactive demographic comparison visualization exploring differences in dai
 
 ### 3. A Day in Motion
 
-An interactive time-of-day visualization exploring how people's activities change throughout a 24-hour diary day.
+An interactive time-of-day visualization exploring how people's activities change throughout a 24-hour diary day, with population-group selection, a 15-minute time slider, and playback controls.
 
 ## Technologies
 
@@ -96,7 +96,7 @@ Additional data preprocessing methodology, dataset descriptions, and limitations
 - Interactive overview visualization — Complete
 - Microdata preprocessing — Pending
 - Demographic comparison visualization — Pending
-- Animated visualization — Pending
+- Animated visualization — Complete
 - Final integration and deployment — Pending
 
 ## Live Demo
