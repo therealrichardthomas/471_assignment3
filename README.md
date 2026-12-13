@@ -80,8 +80,8 @@ https://www.bls.gov/tus/data/datafiles-2025.htm
 
 The initial overview visualization uses published statistics from Tables 1 and 2 of the 2025 ATUS release.
 
-- Table 1: https://www.bls.gov/news.release/atus.t01.htm
-- Table 2: https://www.bls.gov/news.release/atus.t02.htm
+- Table 1: <https://www.bls.gov/news.release/atus.t01.htm>
+- Table 2: <https://www.bls.gov/news.release/atus.t02.htm>
 
 These statistics represent average daily time allocation for the civilian population aged 15 and older.
 
@@ -94,14 +94,14 @@ Additional data preprocessing methodology, dataset descriptions, and limitations
 - Website structure and styling — Complete
 - Initial overview dataset — Complete
 - Interactive overview visualization — Complete
-- Microdata preprocessing — Pending
-- Demographic comparison visualization — Pending
+- Microdata preprocessing — Complete
+- Demographic comparison visualization — Complete
 - Animated visualization — Complete
-- Final integration and deployment — Pending
+- Final integration and deployment — Complete
 
 ## Live Demo
 
-[GitHub Pages URL — To be added following deployment]
+<https://therealrichardthomas.github.io/471_assignment3/>
 
 ## Acknowledgments
 
