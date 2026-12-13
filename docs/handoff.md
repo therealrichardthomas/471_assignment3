@@ -12,6 +12,7 @@ The purpose of this contract is to allow team members to develop their component
 |---|---|---|
 | `data/processed/overview_initial.csv` | Richard | Initial overview visualization using published BLS statistics |
 | `data/processed/daily_summary.csv` | David | Final overview and demographic comparison visualizations |
+| `data/processed/demographic_profiles.csv` | Daniel | Combined age, employment, and gender comparison profiles for visualization 2 |
 | `data/processed/time_distribution.csv` | David | Animated time-of-day visualization |
 | `data/processed/metadata.json` | David | Dataset sources, sample sizes, transformations, and limitations |
 
@@ -43,6 +44,21 @@ This dataset contains selected published BLS summary statistics and will allow t
 Each row represents one activity for one population group.
 
 The combination of dimension, group, and activity must uniquely identify each row.
+
+### demographic_profiles.csv
+
+| Column | Type | Description |
+|---|---|---|
+| weight | Float | Final ATUS respondent weight |
+| age_group | String | Age band |
+| employment | String | Employment group |
+| gender | String | Male/female group |
+| race | String | Recode of respondent race |
+| ethnicity | String | Hispanic origin group |
+| education_level | String | Educational attainment band |
+| activity columns | Float | Respondent minutes in each of the 11 major activity categories |
+
+Each row represents one respondent. with transformed fields derived from the survey codes to help the comparison chart compute weighted averages across multiple categories given multiple demographics.
 
 ### time_distribution.csv
 
@@ -228,7 +244,7 @@ Additional HTML elements:
 |---|---|
 | `overview-details` | Overview activity details |
 | `overview-source` | Overview dataset acknowledgment |
-| `comparison-placeholder` | Temporary comparison placeholder |
+| `comparison-details` | Demographic comparison activity details |
 | `animation-placeholder` | Temporary animation placeholder |
 | `dataset-methodology` | Final dataset methodology |
 
@@ -316,7 +332,7 @@ Verify that all activity identifiers and demographic groups match the data contr
 
 ### Demographic Comparison Visualization
 
-Implement the visualization in `js/comparison.js`.
+Implement the visualization in `js/overview.js`.
 
 Use the following HTML containers:
 
@@ -325,9 +341,7 @@ Use the following HTML containers:
 
 Import shared activity labels and colors from `js/config.js`.
 
-Add the comparison script to `index.html` using a script tag with `type="module"` and a source of `js/comparison.js`.
-
-Remove `#comparison-placeholder` once the visualization is functional.
+The existing module script in `index.html` initializes both the overview and demographic comparison visualizations.
 
 ### Dataset Documentation
 

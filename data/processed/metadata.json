@@ -76,6 +76,32 @@
       ]
     },
     {
+      "name": "demographic_profiles.csv",
+      "description": "One row per respondent with survey weight, recoded demographic filter fields, and minutes for each of the project's major activity categories. Supports weighted average profiles for combined filters.",
+      "sources": [
+        {
+          "name": "American Time Use Survey — 2025 Microdata Files",
+          "url": "https://www.bls.gov/tus/data/datafiles-2025.htm",
+          "publisher": "U.S. Bureau of Labor Statistics",
+          "last_modified": "2026-06-25",
+          "files_used": ["atussum_2025.dat"]
+        }
+      ],
+      "composition": {
+        "respondent_count": 6146,
+        "number_of_records": 6146
+      },
+      "transformations": [
+        {
+          "operation": "Create respondent-level demographic profile file",
+          "details": "Mapped age, sex, labor-force status, race, Hispanic origin, and education into filter categories. Summed detailed activity columns into 11 major categories and retained TUFINLWGT for weighted averages."
+        }
+      ],
+      "limitations": [
+        "Small filter combinations can have small respondent samples."
+      ]
+    },
+    {
       "name": "time_distribution.csv",
       "description": "Contains survey-weighted percentages and unweighted sample sizes for respondents performing each activity at 15-minute intervals, overall and by demographic group.",
       "sources": [

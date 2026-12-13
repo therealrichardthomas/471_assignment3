@@ -32,11 +32,13 @@ https://www.bls.gov/tus/data/datafiles-2025.htm
 The specific files used were atussum_2025.dat and atusact_2025.dat. Missing and blank fields were removed from datasets per the encodings provided in the data dictionary (atus-data-dictionary-2025.pdf). Activity codes were classified into the categories specified by js/config.js per the specifications in the ATUS codebook (atus-2025-coding-lexicon.pdf). In processing of both final datasets, data were grouped by the demographic groupings specified by js/config.js when computing statistics. For consistency with published Bureau of Labor Statistics tables, holidays were also encoded as weekends. 
 daily_summary.csv was generated purely from atussum_2025.dat. Data was first melted from wide format to long. Values for minutes spent on an activity were weighted with TUFINLWGT per the user guide (atus-user-guide.pdf) and then transformed accordingly into hour and percentage values for each demographic grouping.
 time_distribution.csv was generated from both atussum_2025.dat and atusact_2025.dat. Demographic variables were merged from atussum into atusact in order to perform the necessary demographic grouping. Merging was done on TUCASEID per the user guide. TUSTARTTIM and TUSTOPTIME variables in atusact where transformed into minutes elapsed since 4:00AM in accordance with the convention in the ATUS diary day. Observations were weighted with TUFINLWGT per the user guide before being transformed into percentages for each demographic grouping.
+demographic_profiles.csv is created from the atussum_2025.csv file. The data_merging script has a section to remake the categories for age, employment status, gender, race, Hispanic origin, and educational attainment.
 
 ### Dataset Size
 
 Data comprises 6,146 unique respondents. Raw data for atusact_2025.dat contains 114,151 observations for activities.
 daily_summary.csv comprises 144 records. time_distrubtion.csv comprises 13,729 records.
+demographic_profiles.csv comprises one row per respondent (6,146 total) with demographic filter categories and 11 activity minute fields.
 
 ### Dataset Schema
 
@@ -64,6 +66,15 @@ The final visualization-ready datasets follow a shared data contract.
 | activity | Activity category identifier |
 | percentage | Survey-weighted percentage engaged in the activity |
 | sample_size | Unweighted number of respondents |
+
+**Combined Demographic Profiles**
+
+| Column | Description |
+|---|---|
+| weight | Final ATUS respondent weight |
+| age_group, employment, gender | Core demographic filter categories |
+| race, ethnicity, education_level | Race, Hispanic origin, and educational attainment filters |
+| Activity fields | Respondent minutes in each of the 11 major activity categories |
 
 ### Sample Data Items
 

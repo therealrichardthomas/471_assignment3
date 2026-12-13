@@ -16,6 +16,7 @@
         <a href="#overview">Overview</a>
         <a href="#comparison">Compare</a>
         <a href="#animation">Explore</a>
+        <a href="#user-comparison">Experiment</a>
         <a href="#methodology">About</a>
       </nav>
     </header>
@@ -81,32 +82,34 @@
         </div>
       </section>
 
-      <!-- David's visualization -->
+      <!-- Daniel's visualization -->
       <section id="comparison" class="story-section">
         <p class="eyebrow">02 / Demographic comparisons</p>
 
-        <h2>How different are our lives?</h2>
+        <h2>Do our demographics change how we live?</h2>
 
         <p class="section-description">
-          Compare how different population groups allocate the same 24 hours
-          based on their demographic characteristics and responsibilities.
+          Combining age, employment, gender, race, hispanic origin, and education
+          we can explore how people with any combination of traits spend their
+          24-hours. We can even see how the average person with our own characteristics
+          live their lives. (Click a slice to see further breakdowns!)
         </p>
 
         <div class="chart-card">
-          <!-- David's interactive controls -->
+          <!-- Daniel's interactive controls -->
           <div id="comparison-controls" class="chart-controls"></div>
 
-          <!-- David's D3 chart -->
+          <!-- Daniel's D3 chart -->
           <div id="comparison-chart"></div>
 
-          <!-- Temporary development placeholder -->
-          <p id="comparison-placeholder" class="placeholder">
-            Demographic comparison visualization coming soon.
+          <p id="comparison-details" aria-live="polite">All filters start at All. Combine them, then click a slice to pull it out and explore its details.</p>
+          <p class="source-note">
+            Source: U.S. Bureau of Labor Statistics, 2025 American Time Use Survey, 2025 Microdata Files Activity Summary. Values represent average hours per day for the civilian population aged 15 and older. Selected activities only. Major activity categories include related travel time. Weekend estimates include holidays.</a>.
           </p>
         </div>
       </section>
 
-      <!-- Daniel's visualization -->
+      <!-- David's visualization -->
       <section id="animation" class="story-section">
         <p class="eyebrow">03 / Time of day</p>
 
@@ -118,15 +121,61 @@
         </p>
 
         <div class="chart-card">
-          <!-- Daniel's interactive controls -->
+          <!-- David's interactive controls -->
           <div id="animation-controls" class="chart-controls"></div>
 
-          <!-- Daniel's animated visualization -->
+          <!-- David's animated visualization -->
           <div id="animation-chart"></div>
 
           <!-- Temporary development placeholder -->
           <p id="animation-placeholder" class="placeholder">
             Interactive time-of-day visualization coming soon.
+          </p>
+        </div>
+      </section>
+
+      <section id="user-comparison" class="story-section">
+        <p class="eyebrow">04 / User 24-hour Comparison</p>
+
+        <h2>How do you spend your 24 hours?</h2>
+
+        <p class="section-description">
+          Pick an activity, enter how many hours you spend on this activity, and compare it with the
+          survey's weighted average across all 2025 ATUS respondents.
+        </p>
+
+        <div class="chart-card user-comparison-card">
+          <form id="user-comparison-form">
+            <div id="user-comparison-inputs" class="user-comparison-input-grid">
+              <div class="user-comparison-input-field">
+                <label for="user-comparison-activity">Activity</label>
+                <select id="user-comparison-activity" required>
+                  <option value="" selected disabled>Choose an activity</option>
+                </select>
+              </div>
+              <div class="user-comparison-input-field">
+                <label for="user-comparison-hours">Hours spent</label>
+                <div class="user-comparison-input-wrap">
+                  <input id="user-comparison-hours" name="hours" type="number" min="0" max="24" step="0.25" placeholder="0" inputmode="decimal" required disabled />
+                  <span aria-hidden="true">h</span>
+                </div>
+              </div>
+              <button id="user-comparison-submit" type="submit" disabled>Compare my day</button>
+            </div>
+            <div class="user-comparison-form-footer">
+              <p id="user-comparison-input-note" aria-live="polite">Choose an activity and enter the hours you spend on it.</p>
+            </div>
+          </form>
+
+          <div class="user-comparison-comparison">
+            <div id="user-comparison-chart" aria-live="polite"></div>
+            <aside id="user-comparison-result" class="user-comparison-result" aria-live="polite" hidden>
+              <p>Choose an activity to see how your time compares.</p>
+            </aside>
+          </div>
+
+          <p class="source-note">
+            U.S. averages use survey-weighted hours from all respondents in the existing 2025 ATUS daily summary.
           </p>
         </div>
       </section>

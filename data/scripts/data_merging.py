@@ -58,6 +58,108 @@ def age_group(age: int) -> str:
         age_str = '65+'
 
     return age_str
+
+
+def create_demographic_profiles(summary):
+    #find all columns containing activity codes like t010101, t010102
+    activity_cols = [
+        c for c in summary.columns
+        if c.startswith('t') and c[1:].isdigit()
+    ]
+    #select respondent information and activity columns needed for demographics
+    fields = [
+        'TUCASEID', 'TEAGE', 'TESEX', 'TELFS',
+        'TUFINLWGT', 'PTDTRACE', 'PEHSPNON', 'PEEDUCA'
+    ]
+
+    #filter df to only have selected columns
+    df = summary[fields + activity_cols].copy()
+
+    df = df[
+        (df[['TUCASEID', 'TEAGE', 'TESEX', 'TELFS', 'TUFINLWGT']] >= 0)
+        .all(axis=1)
+    ]
+
+    #group by age
+    df['age_group'] = df['TEAGE'].map(age_group)
+    
+    #clean and change tesex name column name to gender
+    df['gender'] = df['TESEX'].map({
+        1: 'Male',
+        2: 'Female'
+    })
+    #change and clean employment telfs code
+    df['employment'] = df['TELFS'].map({
+        1: 'employed',
+        2: 'employed',
+        3: 'unemployed',
+        4: 'unemployed',
+        5: 'not_in_labor_force'
+    })
+
+    #convert race codes into easy to digest labels
+    race_labels = {
+        1: 'White alone',
+        2: 'Black alone',
+        3: 'American Indian or Alaska Native alone',
+        4: 'Asian alone',
+        5: 'Native Hawaiian or Pacific Islander alone'
+    }
+
+    df['race'] = df['PTDTRACE'].map(race_labels)
+
+    #Group multi-race responses into one
+    df.loc[df['PTDTRACE'].between(6, 21), 'race'] = 'Two or more races'
+
+    #if missing or not a properly listed race fill it by default as not reported
+    df['race'] = df['race'].fillna('Not reported')
+
+    #change and clean ethnicity code for hispanic or latino pehspnon 
+    df['ethnicity'] = df['PEHSPNON'].map({
+        1: 'Hispanic or Latino',
+        2: 'Not Hispanic or Latino'
+    }).fillna('Not reported')
+
+    #convert education codes into bigger broader categories
+    def education_group(code):
+        if 31 <= code <= 38:
+            return 'Less than high school'
+        if code == 39:
+            return 'High school diploma or GED'
+        if 40 <= code <= 42:
+            return 'Some college or associate degree'
+        if code == 43:
+            return "Bachelor's degree"
+        if 44 <= code <= 46:
+            return 'Graduate or professional degree'
+        return 'Not reported'
+
+    df['education_level'] = df['PEEDUCA'].map(education_group)
+
+    activity_names = [
+        'sleeping', 'leisure', 'working', 'household', 'eating',
+        'travel', 'personal_care', 'caregiving', 'education',
+        'exercise', 'other'
+    ]
+
+    for activity in activity_names:
+        #find detailed activity columns belonging to the curr. category
+        codes = [
+            code for code in activity_cols
+            if encode_activity(code[1:]) == activity
+        ]
+        #add the minutes from those columns for each respondent
+        df[activity] = df[codes].sum(axis=1) if codes else 0
+    #output columns for demographics
+    output_columns = [
+        'TUFINLWGT', 'age_group', 'employment', 'gender',
+        'race', 'ethnicity', 'education_level'
+    ] + activity_names
+    #rename survey weight code TUFINLWGT and save df as new csv
+    df[output_columns].rename(
+        columns={'TUFINLWGT': 'weight'}
+    ).to_csv('../processed/demographic_profiles.csv', index=False)
+
 """
 Demographic categories and their corresponding ATUS variable
 
@@ -193,5 +295,6 @@ def create_time_distribution(activity, summary):
     time_distribution.to_csv('time_distribution.csv', index=False)
 
 
+create_demographic_profiles(summary)
 create_daily_summary(summary)
 create_time_distribution(activity, summary)
