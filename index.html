@@ -73,15 +73,14 @@
             Survey &mdash;
             <a href="https://www.bls.gov/tus/data/datafiles-2025.htm">2025 Microdata Files</a> 
             Activity Summary. 
-            Values represent average hours per day for the civilian
-            population aged 15 and older. Selected activities only. Major
-            activity categories include related travel time. Weekend estimates
-            include holidays.
+            Values represent average hours per day for the selected subpopulation. 
+            Selected activities only. Major activity categories include related 
+            travel time. Weekend estimates include holidays.
           </p>
         </div>
       </section>
 
-      <!-- David's visualization -->
+      <!-- Daniel's visualization -->
       <section id="comparison" class="story-section">
         <p class="eyebrow">02 / Demographic comparisons</p>
 
@@ -93,10 +92,10 @@
         </p>
 
         <div class="chart-card">
-          <!-- David's interactive controls -->
+          <!-- Daniel's interactive controls -->
           <div id="comparison-controls" class="chart-controls"></div>
 
-          <!-- David's D3 chart -->
+          <!-- Daniel's D3 chart -->
           <div id="comparison-chart"></div>
 
           <!-- Temporary development placeholder -->
@@ -106,7 +105,7 @@
         </div>
       </section>
 
-      <!-- Daniel's visualization -->
+      <!-- David's visualization -->
       <section id="animation" class="story-section">
         <p class="eyebrow">03 / Time of day</p>
 
@@ -118,15 +117,60 @@
         </p>
 
         <div class="chart-card">
-          <!-- Daniel's interactive controls -->
-          <div id="animation-controls" class="chart-controls"></div>
+          <!-- David's interactive controls -->
+          <div id="animation-controls" class="chart-controls">
+            <label for="animation-filter"> Population group: </label>
 
-          <!-- Daniel's animated visualization -->
-          <div id="animation-chart"></div>
+            <select id="animation-filter">
+              <option value="">Loading groups...</option>
+            </select>
+            <div id="animation-slider">
+              <output id="animation-time-label" for="animation-time">12:00 AM</output>
+              <div class="animation-slider-shell">
+                <div class="animation-slider-track" aria-hidden="true"></div>
+                <div class="animation-indicator" aria-hidden="true">
+                  <span class="animation-thumb">
+                    <span class="animation-moon"></span>
+                  </span>
+                </div>
+                <input
+                  id="animation-time"
+                  type="range"
+                  min="0"
+                  max="1440"
+                  step="15"
+                  value="0"
+                  aria-label="Time of day"
+                  aria-valuetext="12:00 AM"
+                />
+              </div>
+              <button id="animation-play" type="button" aria-label="Play animation" title="Play animation">
+                ▶
+              </button>
+            </div>
+          </div>
 
-          <!-- Temporary development placeholder -->
-          <p id="animation-placeholder" class="placeholder">
-            Interactive time-of-day visualization coming soon.
+          <!-- David's animated visualization -->
+          <div id="animation-chart">
+            <p id="animation-null-data-blocker" class="transparent"></p>
+          </div>
+          <div id="animation-legend" class="animation-legend" role="list" aria-label="Activity categories"></div>
+          
+
+          <!-- Details on demand -->
+          <p id="animation-details" aria-live="polite">
+            Hover over or focus on a bar to explore its details.
+          </p>
+
+          <!-- Data source -->
+          <p id="animation-source" class="source-note">
+            Source: U.S. Bureau of Labor Statistics, 2025 American Time Use
+            Survey &mdash;
+            <a href="https://www.bls.gov/tus/data/datafiles-2025.htm">2025 Microdata Files</a> 
+            Activity File and Activity Summary. 
+            Values represent percentage of the selected subpopulation engaged in a category of activity at the given time. 
+            Selected activities only. Major activity categories include related 
+            travel time. Weekend estimates include holidays.
           </p>
         </div>
       </section>
@@ -149,7 +193,14 @@
         </p>
 
         <!-- David's final dataset methodology -->
-        <div id="dataset-methodology"></div>
+        <h3>Data Processing Methodology</h3>
+        <div id="dataset-methodology">
+          <p>
+            The specific files from ATUS used were atussum_2025.dat and atusact_2025.dat. Missing and blank fields were removed from datasets per the encodings provided in the data dictionary (atus-data-dictionary-2025.pdf). Activity codes were classified into the categories specified by js/config.js per the specifications in the ATUS codebook (atus-2025-coding-lexicon.pdf). In processing of both final datasets, data were grouped by the demographic groupings specified by js/config.js when computing statistics. For consistency with published Bureau of Labor Statistics tables, holidays were also encoded as weekends. 
+            daily_summary.csv was generated purely from atussum_2025.dat. Data was first melted from wide format to long, transforming columns for each activity into rows with an activity field. Values for minutes spent on an activity were weighted with TUFINLWGT per the user guide (atus-user-guide.pdf) and then transformed accordingly into hour and percentage values for each demographic grouping.
+            time_distribution.csv was generated from both atussum_2025.dat and atusact_2025.dat. Demographic variables were merged from atussum into atusact in order to perform the necessary demographic grouping. Merging was done on TUCASEID per the user guide. TUSTARTTIM and TUSTOPTIME variables in atusact where transformed into minutes elapsed since 4:00AM in accordance with the convention in the ATUS diary day. Observations were weighted with TUFINLWGT per the user guide before being transformed into percentages for each demographic grouping.
+          </p>
+        </div>
 
         <h3>Data sources and references</h3>
 
@@ -196,5 +247,6 @@
     </footer>
 
     <script type="module" src="js/overview.js"></script>
+    <script type="module" src="js/animation.js"></script>
   </body>
 </html>

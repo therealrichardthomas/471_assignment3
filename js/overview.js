@@ -107,6 +107,9 @@ function renderChart(filteredData, maxHours) {
 
     .on("mouseleave blur", function () {
       d3.select(this).attr("opacity", 1);
+      d3.select("#overview-details").text(
+        "Hover over, tap, or focus on a bar to explore its details.",
+      );
     })
 
     .on("click", function (event, d) {

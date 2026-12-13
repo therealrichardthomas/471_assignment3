@@ -382,6 +382,220 @@ input[type="range"] {
   font-size: 14px;
 }
 
+/* animation */
+#animation-slider,
+#animation-chart {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+#animation-slider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#animation-time-label {
+  min-width: 82px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  text-align: center;
+}
+
+.animation-slider-shell {
+  --track-color: #14264f;
+  --thumb-color: #f4edb8;
+  --sun-color: #ffd629;
+  --sun-progress: 0;
+  --moon-offset: 0px;
+
+  position: relative;
+  flex: 1;
+  min-width: 100px;
+  height: 30px;
+  padding: 2px;
+  border: 3px solid #d3d8df;
+  border-radius: 999px;
+}
+
+.animation-slider-track {
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  background-color: var(--track-color);
+}
+
+.animation-slider-shell input[type="range"] {
+  position: absolute;
+  z-index: 3;
+  inset: 0 5px;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.animation-slider-shell input[type="range"]::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.animation-slider-shell input[type="range"]::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.animation-slider-shell input[type="range"]::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  background: transparent;
+  border: 0;
+}
+
+.animation-slider-shell input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  border: 0;
+}
+
+.animation-indicator {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.animation-indicator::before {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    var(--sun-color, #ffd629) 0deg 8deg,
+    transparent 5deg 45deg
+  );
+  content: "";
+  mask: radial-gradient(
+    circle,
+    transparent 0 11.5px,
+    #000 15px 20px,
+    transparent 17.5px
+  );
+  transform: scale(var(--sun-progress));
+}
+
+.animation-thumb {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--thumb-color);
+}
+
+.animation-moon {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: var(--track-color);
+  transform: translate(var(--moon-offset), -50%);
+}
+
+#animation-play {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  font-size: 15px;
+}
+
+#animation-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#animation-chart .x-axis text {
+  fill: var(--muted);
+  font-family: var(--font-family);
+  font-size: 12px;
+}
+
+#animation-chart .domain,
+#animation-chart .tick line {
+  stroke: var(--border);
+}
+
+#animation-chart .bar {
+  cursor: pointer;
+}
+
+#animation-chart .bar:focus {
+  outline: 3px solid -webkit-focus-ring-color;
+  stroke-linejoin: miter;
+}
+
+.animation-legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 8px;
+}
+
+.animation-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.animation-legend-swatch {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+#animation-details {
+  min-height: 52px;
+  margin-top: 20px;
+  margin-bottom: 0;
+  padding: 14px 16px;
+
+  background-color: var(--background);
+  border-left: 3px solid var(--primary);
+  border-radius: 4px;
+
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#animation-null-data-blocker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: -6rem;
+  width: auto;
+} 
+
 /* methodology */
 #methodology p {
   max-width: 850px;
@@ -530,6 +744,25 @@ input[type="range"] {
     width: 100%;
   }
 
+  #animation-slider {
+    gap: 8px;
+  }
+
+  #animation-time-label {
+    min-width: 74px;
+    font-size: 13px;
+  }
+
+  #animation-play {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .animation-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .footer-links {
     gap: 16px;
   }
@@ -542,6 +775,14 @@ input[type="range"] {
 
   #overview-chart svg {
     min-width: 650px;
+  }
+
+  #animation-chart {
+    overflow-x: auto;
+  }
+
+  #animation-chart svg {
+    min-width: 560px;
   }
 }
 
