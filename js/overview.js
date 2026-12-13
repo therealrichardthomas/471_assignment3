@@ -479,7 +479,7 @@ function initComparison() {
       }
 
       details.text(
-        `${describeSelection(selection)} — ` +
+        `${describeSelection(selection)} - ` +
         `${Number(n).toLocaleString()} respondents in the sample. ` +
         `Percentages show each activity's share of an average 24-hour day.` +
         selectionNote
@@ -521,7 +521,7 @@ function initComparison() {
 
 slices
   .on("mouseenter", (event, row) => {
-    if (row.data.activity === selectedActivity) return;
+    if (selectedActivity) return;
 
     //transform pie slice on hover
     d3.select(event.currentTarget)
@@ -562,6 +562,8 @@ slices
       })
 
       .on("click", (event, row) => {
+        if (selectedActivity && selectedActivity !== row.data.activity) return;
+
         if (selectedActivity === row.data.activity) {
           selectedActivity = null;
         } else {
@@ -605,6 +607,8 @@ slices
 
     items
       .on("click", (event, item) => {
+        if (selectedActivity && selectedActivity !== item.activity) return;
+
         if (selectedActivity === item.activity) {
           selectedActivity = null;
         } else {
