@@ -184,7 +184,7 @@
           </p>
         </div>
       </section>
-
+      <!-- Daniel's Visualization -->    
       <section id="user-comparison" class="story-section">
         <p class="eyebrow">04 / User 24-hour Comparison</p>
 
@@ -255,6 +255,7 @@
             The specific files from ATUS used were atussum_2025.dat and atusact_2025.dat. Missing and blank fields were removed from datasets per the encodings provided in the data dictionary (atus-data-dictionary-2025.pdf). Activity codes were classified into the categories specified by js/config.js per the specifications in the ATUS codebook (atus-2025-coding-lexicon.pdf). In processing of both final datasets, data were grouped by the demographic groupings specified by js/config.js when computing statistics. For consistency with published Bureau of Labor Statistics tables, holidays were also encoded as weekends. 
             daily_summary.csv was generated purely from atussum_2025.dat. Data was first melted from wide format to long, transforming columns for each activity into rows with an activity field. Values for minutes spent on an activity were weighted with TUFINLWGT per the user guide (atus-user-guide.pdf) and then transformed accordingly into hour and percentage values for each demographic grouping.
             time_distribution.csv was generated from both atussum_2025.dat and atusact_2025.dat. Demographic variables were merged from atussum into atusact in order to perform the necessary demographic grouping. Merging was done on TUCASEID per the user guide. TUSTARTTIM and TUSTOPTIME variables in atusact where transformed into minutes elapsed since 4:00AM in accordance with the convention in the ATUS diary day. Observations were weighted with TUFINLWGT per the user guide before being transformed into percentages for each demographic grouping.
+            demographic_profiles.csv was generated from atussum_2025.dat. Data was cleaned by excluding invalid records with negative respondent IDs, ages, sex, labor force status, or survey weights were excluded. Next it was transformed by making respondent demographics into readable more readable sometimes merged categories like PEEDUCA education levels being put into 5 categories of "educational attainment". Lastly the activities were split into 11 major category columns and were all recorded in time spent in minutes.
           </p>
         </div>
 
@@ -298,7 +299,7 @@
 
         <a href="#methodology"> Methodology </a>
 
-        <!-- Add the GitHub repository link here -->
+        <a href="https://github.com/therealrichardthomas/471_assignment3.git"> Code Base </a>
       </div>
     </footer>
 
