@@ -30,15 +30,17 @@ https://www.bls.gov/tus/data/datafiles-2025.htm
 ### Data Transformations
 
 The specific files from ATUS used were atussum_2025.dat and atusact_2025.dat. Missing and blank fields were removed from datasets per the encodings provided in the data dictionary (atus-data-dictionary-2025.pdf). Activity codes were classified into the categories specified by js/config.js per the specifications in the ATUS codebook (atus-2025-coding-lexicon.pdf). In processing of both final datasets, data were grouped by the demographic groupings specified by js/config.js when computing statistics. For consistency with published Bureau of Labor Statistics tables, holidays were also encoded as weekends. 
+
 daily_summary.csv was generated purely from atussum_2025.dat. Data was first melted from wide format to long, transforming columns for each activity into rows with an activity field. Values for minutes spent on an activity were weighted with TUFINLWGT per the user guide (atus-user-guide.pdf) and then transformed accordingly into hour and percentage values for each demographic grouping.
+
 time_distribution.csv was generated from both atussum_2025.dat and atusact_2025.dat. Demographic variables were merged from atussum into atusact in order to perform the necessary demographic grouping. Merging was done on TUCASEID per the user guide. TUSTARTTIM and TUSTOPTIME variables in atusact where transformed into minutes elapsed since 4:00AM in accordance with the convention in the ATUS diary day. Observations were weighted with TUFINLWGT per the user guide before being transformed into percentages for each demographic grouping.
-demographic_profiles.csv is created from the atussum_2025.csv file. The data_merging script has a section to remake the categories for age, employment status, gender, race, Hispanic origin, and educational attainment.
+
+demographic_profiles.csv was generated solely from atussum_2025.dat, using respondent information and activity durations. Invalid records with negative respondent IDs, ages, sex, labor force status, or survey weights were excluded. Respondent characteristics were remade into readable categories: age (15–24, 25–34, 35–44, 45–64, 65+), employment (employed, unemployed, not in labor force), gender (male/female), race (white alone, black alone, asian alone, american indian or native alaska native alone, native hawaiian or pacific islander alone, two or more races, or not reported), ethnicity (Hispanic or Latino, not Hispanic or Latino, or not reported), and education (five attainment levels or not reported based on codes in order from, 31-38(Below Highschool), 39(Highschool diploma/GED), 40-42(Some college), 43(Bachelor), 44-46(Grad) and Not reported). The final survey weight TUFINLWGT was renamed weight.The detailed activity-duration fields were combined into 11 major categories: sleeping, personal care, household activities, caregiving, working, education, eating, leisure, exercise, travel, and other. In each major activity the time spent in minutes was recorded. Household earnings, geography, school enrollment, and children in the household were all excluded characteristics.
 
 ### Dataset Size
 
 Data comprises 6,146 unique respondents. Raw data for atusact_2025.dat contains 114,151 observations for activities.
-daily_summary.csv comprises 144 records. time_distrubtion.csv comprises 13,729 records.
-demographic_profiles.csv comprises one row per respondent (6,146 total) with demographic filter categories and 11 activity minute fields.
+daily_summary.csv comprises 144 records. time_distrubtion.csv comprises 13,729 records. demographic_profiles.csv comprises 6,146 records.
 
 ### Dataset Schema
 
@@ -67,14 +69,28 @@ The final visualization-ready datasets follow a shared data contract.
 | percentage | Survey-weighted percentage engaged in the activity |
 | sample_size | Unweighted number of respondents |
 
-**Combined Demographic Profiles**
+**Demographic Profiles Dataset**
 
 | Column | Description |
 |---|---|
-| weight | Final ATUS respondent weight |
-| age_group, employment, gender | Core demographic filter categories |
-| race, ethnicity, education_level | Race, Hispanic origin, and educational attainment filters |
-| Activity fields | Respondent minutes in each of the 11 major activity categories |
+| weight | Numeric final ATUS respondent weight used to compute weighted averages |
+| age_group | TEAGE recorded as 15-24, 25-34, 35-44, 45-64, or 65+ |
+| employment | TELFS recorded as employed, unemployed, or not_in_labor_force |
+| gender | TESEX recorded as Male or Female |
+| race | PTDTRACE recorded as 5 race alone labels, Two or more races, or Not reported |
+| ethnicity | PEHSPNON recorded as Hispanic or Latino, Not Hispanic or Latino, or Not reported |
+| education_level | PEEDUCA recorded as five educational attainment ranges, or Not reported |
+| sleeping | Sleep time spent in minutes per respondent|
+| leisure | Leisure time spent in minutes per respondent|
+| working | Work time spent in minutes per respondent|
+| household | Household time spent in minutes per respondent|
+| eating | Eating time spent in minutes per respondent|
+| travel | Travel time spent in minutes per respondent|
+| personal_care | Personal Care time spent in minutes per respondent|
+| caregiving | Caregiving time spent in minutes per respondent|
+| education | Education time spent in minutes per respondent|
+| exercise | Exercise time spent in minutes per respondent|
+| other | Other activities time spent in minutes per respondent|
 
 ### Sample Data Items
 
@@ -94,6 +110,17 @@ minute                  1095
 activity       personal_care
 percentage          0.091968
 sample_size               97
+
+demographic_profiles.csv:
+weight                 59251825.316493
+age_group              45-64
+employment             employed
+gender                 Female
+race                   Black alone
+ethnicity              Not Hispanic or Latino
+education_level        Graduate or professional degree
+sleeping               450 minutes
+working                583 minutes
 
 ### Dataset Limitations
 

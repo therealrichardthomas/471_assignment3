@@ -71,18 +71,14 @@ def create_demographic_profiles(summary):
         'TUCASEID', 'TEAGE', 'TESEX', 'TELFS',
         'TUFINLWGT', 'PTDTRACE', 'PEHSPNON', 'PEEDUCA'
     ]
-
     #filter df to only have selected columns
     df = summary[fields + activity_cols].copy()
-
     df = df[
         (df[['TUCASEID', 'TEAGE', 'TESEX', 'TELFS', 'TUFINLWGT']] >= 0)
         .all(axis=1)
     ]
-
     #group by age
     df['age_group'] = df['TEAGE'].map(age_group)
-    
     #clean and change tesex name column name to gender
     df['gender'] = df['TESEX'].map({
         1: 'Male',
@@ -96,7 +92,6 @@ def create_demographic_profiles(summary):
         4: 'unemployed',
         5: 'not_in_labor_force'
     })
-
     #convert race codes into easy to digest labels
     race_labels = {
         1: 'White alone',
@@ -105,21 +100,16 @@ def create_demographic_profiles(summary):
         4: 'Asian alone',
         5: 'Native Hawaiian or Pacific Islander alone'
     }
-
     df['race'] = df['PTDTRACE'].map(race_labels)
-
     #Group multi-race responses into one
     df.loc[df['PTDTRACE'].between(6, 21), 'race'] = 'Two or more races'
-
     #if missing or not a properly listed race fill it by default as not reported
     df['race'] = df['race'].fillna('Not reported')
-
     #change and clean ethnicity code for hispanic or latino pehspnon 
     df['ethnicity'] = df['PEHSPNON'].map({
         1: 'Hispanic or Latino',
         2: 'Not Hispanic or Latino'
     }).fillna('Not reported')
-
     #convert education codes into bigger broader categories
     def education_group(code):
         if 31 <= code <= 38:
@@ -133,15 +123,12 @@ def create_demographic_profiles(summary):
         if 44 <= code <= 46:
             return 'Graduate or professional degree'
         return 'Not reported'
-
     df['education_level'] = df['PEEDUCA'].map(education_group)
-
     activity_names = [
         'sleeping', 'leisure', 'working', 'household', 'eating',
         'travel', 'personal_care', 'caregiving', 'education',
         'exercise', 'other'
     ]
-
     for activity in activity_names:
         #find detailed activity columns belonging to the curr. category
         codes = [
