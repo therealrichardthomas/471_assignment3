@@ -130,11 +130,15 @@ Some demographic groups are deliberately oversampled to ensure an adequate sampl
 
 ## Live Demo
 
-[Daniel: Insert GitHub Pages URL.]
+https://therealrichardthomas.github.io/471_assignment3/
 
 ## Source Code Repository
 
 https://github.com/therealrichardthomas/471_assignment3.git
+
+## AI usage 
+
+ChatGPT was used to support brainstorming of visualization concepts, understand features of ATUS survey data, understand complex graph transformations in JS, ATUS data handling, resolving technical issues, and compare designs against assignment objectives. The Graph visualizations used were created and analyzed by our team, with the use of AI for supporting us in the process. 
 
 ## Acknowledgments
 
