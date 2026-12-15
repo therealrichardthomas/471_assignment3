@@ -15,7 +15,7 @@ Assignment 3 | Fall 2026
 
 Despite each person receiving the same 24 hours in a day, the way in which time is spent will depend on various factors such as age, gender and ethnicity, life circumstances and responsibilities. It is hard to grasp such variety if the time-use is portrayed via extensive statistical tables with aggregate figures only or some aggregated statistics as these representations don't highlight certain patterns, group differences in demographic data, or variations in time use throughout the day.
 
-Our project resolves the issue of interpretation by providing interactive visuals made up of ATUS data. With the help of visual interaction, you can look at the average use of your time through a horizontal bar chart; you can compare time distribution across certain demographic subgroups; and see a 24 hour cycle of activities through an animated graphic.
+Our project resolves the issue of interpretation by providing interactive visuals made up of ATUS data. With the help of visual interaction, you can look at the average use of your time through a horizontal bar chart; you can compare time distribution across certain demographic subgroups; see a 24 hour cycle of activities through an animated graphic; and see how your daily habits compare to the general population.
 
 ## Dataset Description
 
@@ -130,7 +130,7 @@ Some demographic groups are deliberately oversampled to ensure an adequate sampl
 
 ## Live Demo
 
-[Daniel: Insert GitHub Pages URL.]
+https://therealrichardthomas.github.io/471_assignment3
 
 ## Source Code Repository
 
@@ -141,5 +141,3 @@ https://github.com/therealrichardthomas/471_assignment3.git
 U.S. Bureau of Labor Statistics — American Time Use Survey.
 
 D3.js — JavaScript data visualization library.
-
-[Include any additional sources and visualization inspirations used in the final project.]

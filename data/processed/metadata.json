@@ -178,6 +178,67 @@
         "Time spent traveling is handled on a case-by-case basis. Consult section 5.4 of the ATUS user guide for more detail.",
         "Holidays are counted as weekends for consistency with published BLS tables."
       ]
+    },
+    {
+      "name": "demographic_profiles.csv",
+      "description": "Slightly more detailed survey-weighted minutes spent on each activity category. Contains more detailed breakdown on activity and demographic categories than daily_summary.csv.",
+      "sources": [
+        {
+          "name": "American Time Use Survey — 2025 Microdata Files",
+          "url": "https://www.bls.gov/tus/data/datafiles-2025.htm",
+          "publisher": "U.S. Bureau of Labor Statistics",
+          "last_modified": "2026-06-25",
+          "files_used": ["atussum_2025.dat"]
+        }
+      ],
+      "composition": {
+          "raw_sample_size": 6146,
+          "final_sample_size": 6146,
+          "number_of_records": 6146
+      },
+      "transformations": [
+        {
+          "step": 1,
+          "operation": "Filter invalid respondent records",
+          "input_fields": ["TUCASEID", "TEAGE", "TESEX", "TELFS", "TUFINLWGT"],
+          "output_fields": ["TUCASEID", "TEAGE", "TESEX", "TELFS", "TUFINLWGT"],
+          "details": "Excluded records with negative respondent IDs, ages, sex codes, labor force status codes, or survey weights."
+        },
+        {
+          "step": 2,
+          "operation": "Recode respondent characteristics",
+          "input_fields": ["TEAGE", "TELFS", "TESEX", "PTDTRACE", "PEHSPNON", "PEEDUCA", "TUFINLWGT"],
+          "output_fields": ["age_group", "employment", "gender", "race", "ethnicity", "education_level", "weight"],
+          "details": "Converted respondent characteristic codes into readable categories. Age was grouped as 15-24, 25-34, 35-44, 45-64, or 65+. Employment was grouped as employed, unemployed, or not_in_labor_force. Sex was labeled Male or Female. Race, ethnicity, and education were recoded to the categories described in the dataset documentation, including Not reported where applicable. Renamed field names for readability."
+        },
+        {
+          "step": 3,
+          "operation": "Combine activity durations into major categories",
+          "input_fields": ["detailed activity-duration fields"],
+          "output_fields": ["sleeping", "leisure", "working", "household", "eating", "travel", "personal_care", "caregiving", "education", "exercise", "other"],
+          "details": "Combined detailed activity-duration fields into 11 major activity categories. Recorded the time spent in each category in minutes per respondent."
+        },
+        {
+          "step": 4,
+          "operation": "Exclude unused respondent characteristics",
+          "input_fields": ["household earnings", "geography", "school enrollment", "children in the household"],
+          "output_fields": [],
+          "details": "Excluded household earnings, geography, school enrollment, and children in the household from the dataset."
+        },
+        {
+          "step": 5,
+          "operation": "Assemble demographic profiles dataset",
+          "input_fields": ["weight", "age_group", "employment", "gender", "race", "ethnicity", "education_level", "sleeping", "leisure", "working", "household", "eating", "travel", "personal_care", "caregiving", "education", "exercise", "other"],
+          "output_fields": ["weight", "age_group", "employment", "gender", "race", "ethnicity", "education_level", "sleeping", "leisure", "working", "household", "eating", "travel", "personal_care", "caregiving", "education", "exercise", "other"],
+          "details": "Created demographic_profiles.csv from atussum_2025.dat using respondent characteristics, the final survey weight, and activity durations."
+        }
+      ],
+      "limitations": [
+        "Self-reported survey response data may be underreported, overreported, or inaccurate due to misremembered information.",
+        "The sample only represents the population represented by the Current Population Survey.",
+        "Time spent traveling is handled on a case-by-case basis. Consult section 5.4 of the ATUS user guide for more detail.",
+        "Holidays are counted as weekends for consistency with published BLS tables."
+      ]
     }
   ]
 }

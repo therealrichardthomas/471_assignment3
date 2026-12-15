@@ -1,5 +1,7 @@
 # ATUS Project — Technical Handoff
 
+This document was intended for group members during development of the project to detail intended division of labor and summarize existing code. As the project has evolved, some of this information relating to location of functions in code and who completed what tasks is no longer accurate.
+
 ## 1. Data Contract
 
 All visualizations must follow the shared dataset schemas, activity identifiers, demographic identifiers, and configuration defined below.
